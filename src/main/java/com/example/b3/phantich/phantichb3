@@ -1,0 +1,36 @@
+1. Vai trò của HTTP Status Codes trong REST API
+
+HTTP Status Code giúp client biết chính xác request thành công hay thất bại.
+
+Ví dụ:
+
+200 OK → xử lý thành công
+201 Created → tạo dữ liệu thành công
+204 No Content → xóa thành công
+404 Not Found → không tìm thấy dữ liệu
+500 Internal Server Error → lỗi server
+
+Nhờ có status code:
+Frontend/mobile app dễ xử lý logic.
+Client biết nguyên nhân lỗi.
+API rõ ràng và dễ bảo trì hơn.
+2. Tác hại của việc trả về null thay vì ResponseEntity NOT_FOUND
+Nếu API trả về:return null;
+
+thì client:
+Không biết dữ liệu không tồn tại hay server lỗi.Dễ gây NullPointerException.Khó debug và xử lý giao diện.
+ nên dùng:return ResponseEntity.notFound().build();
+
+Khi đó client nhận được:
+
+404 NOT FOUND=> xử lý lỗi chính xác hơn.
+
+3. Tại sao cần Jackson Dataformat XML?
+
+Spring Boot mặc định chỉ hỗ trợ JSON.Muốn API trả về XML khi request có:
+
+Accept: application/xml
+thì cần dependency:
+implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-xml'
+Dependency này giúp Spring:convert Java Object → XML
+hỗ trợ Content Negotiation giữa JSON và XML.
